@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Premium Real-Time Weather</title>
+    <meta name="description" content="Experience real-time weather with a stunning 3D interactive globe and premium glassmorphic interface.">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Three.js CDN (placed here for better scope reliability) -->
+    <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+    <div class="background-glow"></div>
+    <div class="shooting-stars text-center">
+        <div class="shooting-star"></div>
+        <div class="shooting-star" style="top: 10%; left: 30%; animation-delay: 1s;"></div>
+        <div class="shooting-star" style="top: 20%; left: 80%; animation-delay: 2s;"></div>
+        <div class="shooting-star" style="top: 30%; left: 10%; animation-delay: 1.5s;"></div>
+        <div class="shooting-star" style="top: 50%; left: 90%; animation-delay: 0.5s;"></div>
+    </div>
+    
+    <main class="app-container">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header text-center">
+            <h1 class="logo">SkyCast</h1>
+            <p class="subtitle" id="current-date">--:--</p>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <div class="content-grid">
+            <!-- Left Panel: Current Weather -->
+            <section class="current-weather-panel card glass">
+                <div class="location-box">
+                    <h2 id="location" class="location-name">Detecting Location...</h2>
+                    <p id="description" class="weather-desc">Syncing with satellites...</p>
+                </div>
+                
+                <div class="temp-display">
+                    <div class="main-temp">
+                        <span id="temp">--</span><span class="unit">°C</span>
+                    </div>
+                </div>
+
+                <div class="weather-meta">
+                    <div class="meta-item">
+                        <span class="label">Wind</span>
+                        <span id="wind-speed" class="value">-- km/h</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="label">Humidity</span>
+                        <span id="humidity" class="value">--%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: 3D Globe Container -->
+            <section class="globe-panel card glass">
+                <div id="globe-container"></div>
+                <div class="globe-overlay">
+                    <p>Rotate the Earth to explore</p>
+                </div>
+            </section>
+
+            <!-- Right Panel: Forecast -->
+            <section class="forecast-panel card glass">
+                <h3 class="section-title">5-Day Forecast</h3>
+                <div id="forecast-grid" class="forecast-list">
+                    <!-- Forecast items injected here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
